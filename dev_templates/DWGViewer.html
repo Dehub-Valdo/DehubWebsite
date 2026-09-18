@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWG Viewer + Download</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    .header {
+      padding: 20px;
+      background: white;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    a.download-btn {
+      background: #000;
+      color: white;
+      padding: 10px 18px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    .viewer-container {
+      width: 100%;
+      height: calc(100vh - 80px);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>Henge Chair – OBJ Preview</h2>
+
+    <!-- Direct Download Button -->
+    <a 
+      class="download-btn"
+      href="https://pub-0e470cfbe75e4762a60cedd0dfe803d9.r2.dev/Henge_Chair-Va_54_54x54x76H.obj"
+      download
+    >
+      Download DWG
+    </a>
+  </div>
+
+  <div class="viewer-container">
+    <!-- DWG preview using ShareCAD embed -->
+    <iframe
+      src="https://sharecad.org/cadframe/load?url=https://pub-0e470cfbe75e4762a60cedd0dfe803d9.r2.dev/Henge_Chair-Va_54_54x54x76H.dwg"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+</body>
+</html>
