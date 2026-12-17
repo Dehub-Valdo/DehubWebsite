@@ -1,318 +1,241 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dehub — Architettura e design di lusso | Forte dei Marmi e Milano</title>
-  <meta name="description" content="Studio di architettura e design di lusso con radici a Forte dei Marmi e sede a Milano. Ville, residenze e interni su misura.">
-  <link rel="icon" href="/dehubnero_nosfondo_1.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dehub | Architecture, Design &amp; Creative Hub</title>
+  <meta name="description" content="Dehub is a creative hub working across architecture, design and art: bespoke interiors, brand strategy and production. Milano.">
+  <link rel="icon" href="/favicon.ico">
   <style>
-    :root {
-      --marble: #F7F4EE;
-      --stone: #EDE8DF;
-      --ink: #1C1B19;
-      --muted: #6B665E;
-      --gold: #A8864B;
-      --line: #D9D2C5;
-      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
-      --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--sans); font-weight: 300; color: var(--ink); background: var(--marble); line-height: 1.7; }
-    img { max-width: 100%; display: block; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     a { color: inherit; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
 
-    /* Header */
-    header.site { position: fixed; inset: 0 0 auto 0; z-index: 10; padding: 22px 0; transition: background .3s, box-shadow .3s; }
-    header.site.scrolled { background: rgba(247,244,238,.96); box-shadow: 0 1px 0 var(--line); padding: 14px 0; }
-    header.site .wrap { display: flex; align-items: center; justify-content: space-between; }
-    header.site .logo img { height: 42px; width: auto; }
-    header.site.scrolled .logo img { filter: invert(1); }
-    nav.main a { text-decoration: none; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin-left: 32px; color: #fff; }
-    header.site.scrolled nav.main a { color: var(--ink); }
-    nav.main a:hover { color: var(--gold); }
-
-    /* Buttons */
-    .btn { display: inline-block; padding: 16px 32px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gold); transition: all .25s; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-gold:hover { background: transparent; color: var(--gold); }
-    .btn-ghost { color: #fff; border-color: rgba(255,255,255,.7); }
-    .btn-ghost:hover { background: #fff; color: var(--ink); }
+    /* Top bar */
+    header.top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 28px;
+      background: linear-gradient(#000, rgba(0,0,0,0));
+    }
+    header.top img { height: 30px; width: auto; }
+    header.top nav a {
+      margin-left: 26px;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase;
+      text-decoration: none; opacity: .8; transition: opacity .2s;
+    }
+    header.top nav a:hover { opacity: 1; }
 
     /* Hero */
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff; background: #2a2622 url('/assets/static/siteimg/bg.jpg') center/cover no-repeat; }
-    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.75), rgba(20,18,16,.25)); }
-    .hero .wrap { position: relative; }
-    .eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 18px; }
-    .hero .eyebrow { color: #D9BE8C; }
-    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.5vw, 84px); line-height: 1.05; margin: 0 0 24px; max-width: 14ch; }
-    .hero p.lead { font-size: 18px; max-width: 520px; margin: 0 0 40px; opacity: .92; }
-    .hero .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+    }
+    .hero img.mark { width: 150px; height: auto; animation: fadeIn 2.4s ease-out both; }
+    .hero .tagline {
+      margin-top: 56px;
+      font-size: 13px; font-weight: 300; letter-spacing: 0.5em; text-transform: uppercase;
+      animation: fadeIn 2.4s .4s ease-out both;
+    }
+    .hero .places {
+      margin-top: 14px;
+      font-size: 12px; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; opacity: .7;
+      animation: fadeIn 2.4s .7s ease-out both;
+    }
+    .scroll-cue {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: .5; text-decoration: none;
+    }
 
     /* Sections */
-    section { padding: 120px 0; }
-    section.alt { background: var(--stone); }
-    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.12; margin: 0 0 24px; }
-    .intro { max-width: 680px; color: var(--muted); font-size: 17px; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    section { padding: 130px 0; border-top: 1px solid #1c1c1c; }
+    .label {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase;
+      opacity: .6; margin-bottom: 28px;
+    }
+    h2 {
+      font-size: clamp(28px, 3.6vw, 40px); font-weight: 300; letter-spacing: 0.04em;
+      line-height: 1.3; margin-bottom: 36px; max-width: 22ch;
+    }
+    .lead { font-size: clamp(18px, 1.8vw, 21px); opacity: .92; max-width: 760px; }
+    .body { font-size: 16px; opacity: .72; max-width: 720px; margin-top: 28px; }
+    .body + .body { margin-top: 18px; }
 
-    /* Heritage */
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px; }
-    .pillar { border-top: 1px solid var(--gold); padding-top: 24px; }
-    .pillar h3 { font-family: var(--serif); font-size: 26px; font-weight: 500; margin: 0 0 12px; }
-    .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
+    .quote {
+      margin-top: 72px; padding-left: 28px; border-left: 1px solid #444;
+      font-size: clamp(17px, 1.6vw, 19px); font-style: italic; opacity: .85; max-width: 680px;
+    }
 
-    /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
-    .project { background: #fff; border: 1px solid var(--line); }
-    .project .ph { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #CFC6B5, #A89F8E); display: flex; align-items: flex-end; padding: 18px; color: #fff; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
-    .project .body { padding: 22px 24px 28px; }
-    .project h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 0 0 6px; }
-    .project p { margin: 0; font-size: 14px; color: var(--muted); }
+    /* Services */
+    .services {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px;
+      margin-top: 24px;
+    }
+    .services h3 {
+      font-size: 12px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase;
+      padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #2a2a2a;
+    }
+    .services ul { list-style: none; }
+    .services li { font-size: 15px; opacity: .72; padding: 6px 0; }
 
-    /* Process */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; counter-reset: s; }
-    .step { counter-increment: s; }
-    .step::before { content: counter(s, decimal-leading-zero); font-family: var(--serif); font-size: 44px; color: var(--gold); display: block; line-height: 1; margin-bottom: 14px; }
-    .step h3 { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0 0 8px; }
-    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+    /* Contact */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 12px;
+    }
+    .contact-grid h4 {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase;
+      opacity: .6; margin-bottom: 10px;
+    }
+    .contact-grid p, .contact-grid a { font-size: 17px; text-decoration: none; }
+    .contact-grid a:hover { text-decoration: underline; }
+    .contact-grid .block + .block { margin-top: 36px; }
 
-    /* Locations */
-    .locations { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
-    .loc { padding: 44px; background: #fff; border: 1px solid var(--line); }
-    .loc h3 { font-family: var(--serif); font-size: 30px; font-weight: 500; margin: 0 0 8px; }
-    .loc .tag { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-    .loc p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid #1c1c1c; padding: 48px 0 56px; font-size: 12px; opacity: .6; }
+    footer .legal { line-height: 1.9; }
 
-    /* Contact / consultation */
-    .contact-form { background: #fff; border: 1px solid var(--line); padding: 44px; }
-    .contact-form label { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); }
-    .contact-form .field { margin-bottom: 20px; }
-    .contact-form input, .contact-form select, .contact-form textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); background: var(--marble); color: var(--ink); }
-    .contact-form textarea { min-height: 120px; resize: vertical; }
-    .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .contact-form button { width: 100%; cursor: pointer; }
-    .consent { font-size: 12px; color: var(--muted); margin-top: 12px; }
-    .contact-info p { margin: 0 0 14px; }
-    .contact-info a { text-decoration-color: var(--gold); }
+    /* Photo + text */
+    .split {
+      display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: center;
+    }
+    .split figure img { width: 100%; height: auto; filter: grayscale(100%); }
+    .split figure { overflow: hidden; }
+    .social { display: inline-flex; align-items: center; gap: 12px; }
+    .social img { width: 26px; height: 26px; filter: invert(1); opacity: .85; }
 
-    /* Footer */
-    footer { background: var(--ink); color: #CFC8BB; padding: 72px 0 36px; font-size: 14px; }
-    footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
-    footer img { height: 48px; width: auto; margin-bottom: 18px; }
-    footer h4 { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #fff; margin: 0 0 14px; }
-    footer a { text-decoration: none; display: block; margin-bottom: 8px; }
-    footer a:hover { color: #D9BE8C; }
-    footer .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid #3a3733; font-size: 12px; color: #8E887E; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-    @media (max-width: 900px) {
-      nav.main a:not(.btn) { display: none; }
-      .split, .locations, .contact-form .row, footer .cols { grid-template-columns: 1fr; }
-      .pillars, .projects, .steps { grid-template-columns: 1fr; }
-      section { padding: 88px 0; }
-      .contact-form { padding: 28px; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 800px) {
+      header.top nav a:not(.keep) { display: none; }
+      section { padding: 96px 0; }
+      .services, .contact-grid, .split { grid-template-columns: 1fr; gap: 44px; }
+      .scroll-cue { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <header class="site" id="top">
-    <div class="wrap">
-      <a class="logo" href="#top"><img src="/dehubbianco_nosfondo.png" alt="Dehub"></a>
-      <nav class="main">
-        <a href="#studio">Studio</a>
-        <a href="#progetti">Progetti</a>
-        <a href="#processo">Processo</a>
-        <a href="#sedi">Sedi</a>
-        <a class="btn btn-gold" href="#contatti" style="margin-left:32px;padding:12px 22px;">Consulenza</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a href="#top" aria-label="Dehub home"><img src="/logow.png" alt="Dehub"></a>
+    <nav>
+      <a href="#who">Who we are</a>
+      <a href="#what">What we do</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
   </header>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Forte dei Marmi &middot; Milano</p>
-      <h1>Case che durano nel tempo, disegnate per chi le abita</h1>
-      <p class="lead">Architettura, interni e design di lusso con la tradizione italiana del saper fare e la cura del dettaglio che richiede una residenza d'eccellenza.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="#contatti">Richiedi una consulenza</a>
-        <a class="btn btn-ghost" href="#progetti">Scopri i progetti</a>
-      </div>
-    </div>
+  <div class="hero" id="top">
+    <img class="mark" src="/logow.png" alt="Dehub">
+    <p class="tagline">Architecture &amp; Design</p>
+    <p class="places">Forte dei Marmi &middot; Milano</p>
+    <a class="scroll-cue" href="#who">Scroll</a>
   </div>
 
-  <!-- STUDIO / HERITAGE -->
-  <section id="studio">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Lo studio</p>
-          <h2>Un'eredità italiana, uno sguardo contemporaneo</h2>
-          <p class="intro">Nato sulla costa toscana, tra le ville e il mare di Forte dei Marmi, lo studio unisce la cultura dell'abitare italiana con la visione di una sede a Milano, cuore del progetto e del design internazionale.</p>
-        </div>
-        <div class="intro">
-          <p>[Testo di presentazione dello studio: fondatori, anni di attività, filosofia progettuale. Da completare con i contenuti reali.]</p>
-        </div>
-      </div>
-      <div class="pillars">
-        <div class="pillar">
-          <h3>Radici toscane</h3>
-          <p>Materiali naturali, luce mediterranea e un rapporto con il paesaggio che guida ogni progetto.</p>
-        </div>
-        <div class="pillar">
-          <h3>Mano italiana</h3>
-          <p>Artigianato, scelta dei materiali e collaborazione con i migliori fornitori e maestranze del territorio.</p>
-        </div>
-        <div class="pillar">
-          <h3>Visione milanese</h3>
-          <p>Progetti di interni e architettura con respiro internazionale, curati in ogni fase dalla sede di Milano.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROGETTI -->
-  <section id="progetti" class="alt">
-    <div class="wrap">
-      <p class="eyebrow">Selezione di progetti</p>
-      <h2>Opere recenti</h2>
-      <p class="intro">[Sostituire con i progetti reali: foto, località, tipologia e anno. Le tre schede sono segnaposto.]</p>
-      <div class="projects">
-        <article class="project">
-          <div class="ph">Villa &middot; Forte dei Marmi</div>
-          <div class="body"><h3>[Nome progetto]</h3><p>Residenza privata &middot; Architettura e interni</p></div>
-        </article>
-        <article class="project">
-          <div class="ph">Attico &middot; Milano</div>
-          <div class="body"><h3>[Nome progetto]</h3><p>Interior design su misura</p></div>
-        </article>
-        <article class="project">
-          <div class="ph">Residenza &middot; Toscana</div>
-          <div class="body"><h3>[Nome progetto]</h3><p>Ristrutturazione e restauro</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESSO -->
-  <section id="processo">
-    <div class="wrap">
-      <p class="eyebrow">Come lavoriamo</p>
-      <h2>Dal primo incontro alla consegna</h2>
-      <div class="steps">
-        <div class="step">
-          <h3>Consulenza</h3>
-          <p>Un incontro conoscitivo per capire il luogo, le esigenze e il budget.</p>
-        </div>
-        <div class="step">
-          <h3>Concept</h3>
-          <p>Idee progettuali, materiali e primi studi, presentati con chiarezza.</p>
-        </div>
-        <div class="step">
-          <h3>Sviluppo</h3>
-          <p>Progetto esecutivo, cantiere e coordinamento con artigiani e fornitori.</p>
-        </div>
-        <div class="step">
-          <h3>Consegna</h3>
-          <p>Verifica finale e accompagnamento nell'abitare la casa.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEDI -->
-  <section id="sedi" class="alt">
-    <div class="wrap">
-      <p class="eyebrow">Dove siamo</p>
-      <h2>Due sedi, un unico studio</h2>
-      <div class="locations">
-        <div class="loc">
-          <div class="tag">Sede storica</div>
-          <h3>Forte dei Marmi</h3>
-          <p>[Indirizzo]<br>[CAP] Forte dei Marmi (LU)</p>
-        </div>
-        <div class="loc">
-          <div class="tag">Headquarters</div>
-          <h3>Milano</h3>
-          <p>[Indirizzo]<br>[CAP] Milano (MI)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTATTI -->
-  <section id="contatti">
-    <div class="wrap">
-      <div class="split" style="align-items:start">
-        <div class="contact-info">
-          <p class="eyebrow">Consulenza riservata</p>
-          <h2>Parliamo del vostro progetto</h2>
-          <p class="intro" style="margin-bottom:36px">Raccontateci il luogo e il progetto che immaginate. Vi risponderemo personalmente per fissare un primo incontro, in studio o a distanza.</p>
-          <p><strong style="font-weight:400">Forte dei Marmi</strong><br><a href="tel:[telefono-forte]">[Telefono]</a></p>
-          <p><strong style="font-weight:400">Milano</strong><br><a href="tel:[telefono-milano]">[Telefono]</a></p>
-          <p><a href="mailto:[email]">[Email]</a></p>
-        </div>
-        <form class="contact-form" action="#" method="post" onsubmit="event.preventDefault(); this.querySelector('.note').textContent='Grazie. Il modulo non è ancora collegato: da configurare prima della pubblicazione.';">
-          <div class="row">
-            <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" required autocomplete="name"></div>
-            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+  <main>
+    <section id="who">
+      <div class="wrap">
+        <p class="label">Who we are</p>
+        <h2>A creative hub across architecture, design and art.</h2>
+        <div class="split">
+          <figure><img src="/assets/img/franci.jpg" alt="Dehub studio portrait"></figure>
+          <div>
+            <p class="lead">For over two decades, our reputation as pioneers of innovative, bespoke design has earned us interior design assignments and development management projects around the world.</p>
+            <p class="body">We have created stunning aesthetics for lavish homes, yachts, and a wide range of commercial environments, establishing unique and personal aesthetics for our clients. At the heart of Dehub's business is a team of creative individuals united by an instant work ethic and a passion for pushing boundaries. We are always looking for new talent to continue driving creativity and innovation.</p>
+            <p class="body">Conceived as a talent incubator, Dehub operates as one of the leading companies in Europe in the management of architects, interior designers and product designers. As an active strategist, Dehub fully accompanies its clients, be they retail brands, hospitality groups or private commissions, engaging in the creative process and selecting designers and architects from its exclusive roster and vast global network.</p>
           </div>
-          <div class="row">
-            <div class="field"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="sede">Sede di interesse</label>
-              <select id="sede" name="sede"><option>Forte dei Marmi</option><option>Milano</option><option>Non so ancora</option></select>
+        </div>
+        <p class="quote">&ldquo;Progettare è come comunicare: significa creare legami e i legami creano il mondo. Ogni progetto, cliente o marchio ha sempre una storia da raccontare, oggi cambia solo il modo in cui lo si fa. Dehub si distingue per la sua attenzione taylormade verso ogni cliente, la creatività e l'innovazione.&rdquo;</p>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="wrap">
+        <p class="label">What we do</p>
+        <h2>Strategy, creativity and production, under one roof.</h2>
+        <p class="lead">We are a creative hub, working across architecture, design, and art. We craft impactful brand strategies to captivate customers, creating architectural and design projects that blend aesthetics and functionality with attention to detail and creativity.</p>
+        <div class="services" style="margin-top:72px">
+          <div>
+            <h3>Strategy</h3>
+            <ul>
+              <li>Brand Building</li>
+              <li>Partnership</li>
+              <li>Business Development</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Creativity</h3>
+            <ul>
+              <li>Creative Direction</li>
+              <li>Creative Collaboration</li>
+              <li>Interior Design Project</li>
+              <li>Industrial Design Project</li>
+              <li>Architectural Project</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Production</h3>
+            <ul>
+              <li>Turn Key Project</li>
+              <li>Buying Office</li>
+              <li>Production and Logistic</li>
+              <li>Event Production</li>
+              <li>Experience Creation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Let's talk about your project.</h2>
+        <div class="contact-grid">
+          <div>
+            <div class="block">
+              <h4>Headquarters</h4>
+              <p>Via Santa Croce 6<br>20122 Milano, Italia</p>
+            </div>
+            <div class="block">
+              <h4>Email</h4>
+              <p><a href="mailto:info@dehubnet.com">info@dehubnet.com</a></p>
             </div>
           </div>
-          <div class="field"><label for="tipo">Tipo di progetto</label>
-            <select id="tipo" name="tipo"><option>Nuova costruzione</option><option>Ristrutturazione</option><option>Interni</option><option>Altro</option></select>
+          <div>
+            <div class="block">
+              <h4>Web</h4>
+              <p><a href="https://www.dehubnet.com">www.dehubnet.com</a></p>
+            </div>
+            <div class="block">
+              <h4>Instagram</h4>
+              <p class="social"><img src="/assets/img/instagram.png" alt=""><a href="https://www.instagram.com/dehubnet" rel="noopener">@dehubnet</a></p>
+            </div>
           </div>
-          <div class="field"><label for="msg">Il vostro progetto</label><textarea id="msg" name="msg" placeholder="Località, metratura, tempi, idee"></textarea></div>
-          <button class="btn btn-gold" type="submit">Richiedi una consulenza</button>
-          <p class="consent">Inviando il modulo accettate il trattamento dei dati per rispondere alla vostra richiesta. [Informativa privacy da collegare.]</p>
-          <p class="note consent" aria-live="polite"></p>
-        </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <div class="wrap">
-      <div class="cols">
-        <div>
-          <img src="/dehubbianco_nosfondo.png" alt="Dehub">
-          <p>Architettura e design di lusso.<br>Forte dei Marmi &middot; Milano</p>
-        </div>
-        <div>
-          <h4>Studio</h4>
-          <a href="#studio">Chi siamo</a>
-          <a href="#progetti">Progetti</a>
-          <a href="#processo">Processo</a>
-        </div>
-        <div>
-          <h4>Contatti</h4>
-          <a href="#sedi">Sedi</a>
-          <a href="#contatti">Richiedi consulenza</a>
-          <a href="mailto:[email]">[Email]</a>
-        </div>
-      </div>
-      <div class="legal">
-        <span>&copy; Dehub. Tutti i diritti riservati.</span>
-        <span>P.IVA [da inserire] &middot; <a href="#" style="display:inline">Privacy</a> &middot; <a href="#" style="display:inline">Cookie</a></span>
-      </div>
+    <div class="wrap legal">
+      <p>Dehub Srl &middot; Via Santa Croce, 6 &middot; 20122 Milano &middot; P.IVA 13614020967 &middot; PEC dehub@pec.it</p>
+      <p>&copy; Dehub. All rights reserved.</p>
     </div>
   </footer>
 
-  <script>
-    const header = document.querySelector('header.site');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 60);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  </script>
 </body>
 </html>
