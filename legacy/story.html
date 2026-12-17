@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | DEHUBNET</title>
+    <style>
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            font-family: 'Operetta', serif;
+            overflow-x: hidden;
+            color: white;
+        }
+        /* Fullscreen background video */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        /* Logo container */
+        .logo-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .logo-container img {
+            width: 150px; /* Adjust size as needed */
+        }
+        /* Text container */
+        .text-container {
+            margin-top: 20px; /* Space between logo and text */
+            padding: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 24px;
+            text-align: justify;
+        }
+
+        /* New container for text and image */
+        .text-image-container {
+            display: flex;
+            flex-direction: row; /* Align horizontally */
+            align-items: center; /* Center the content vertically */
+            margin-bottom: 20px;
+        }
+
+        /* Paragraph styling */
+        .left-paragraph {
+            width: 100%;
+            text-align: justify;
+        }
+
+        .right-paragraph {
+            width: calc(100% - 40px); /* Adjust width to align with the first paragraph */
+            text-align: justify;
+            margin-left: 20px; /* Ensure some spacing between image and text */
+            margin-right: 0; /* Remove extra right margin */
+        }
+
+        .image-left {
+            width: 40%;
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger-menu-w {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 2;
+            color: white;
+        }
+
+        /* Overlay menu styles */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-overlay ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu-overlay li {
+            margin: 20px 0;
+        }
+
+        .menu-overlay a {
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            font-family: 'Operetta', serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background video -->
+    <video class="video-bg" src="story-bg.mp4" autoplay loop muted></video>
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <img src="logow.png" alt="DEHUBNET Logo">
+    </div>
+
+    <!-- Text under the logo -->
+    <div class="text-container">
+        <!-- First paragraph -->
+        <p class="left-paragraph">
+            For over two decades, our reputation as pioneers of innovative, bespoke design has earned us interior
+            design assignments and development management projects around the world. We have created stunning aesthetics
+            for lavish homes, yachts, and a wide range of commercial environments, establishing unique and personal
+            aesthetics for our clients. At the heart of DeHub's business is a team of creative individuals united by
+            an instant work ethic and a passion for pushing boundaries. We are always looking for new talent to continue
+            driving creativity and innovation.
+        </p>
+        <br><br>
+
+        <!-- Image and second paragraph -->
+        <div class="text-image-container">
+            <img src="franci.jpg" alt="Franci Image" class="image-left">
+            <p class="right-paragraph">
+                Conceived as a talent incubator, DeHub operates as one of the leading companies in Europe in the management
+                of architects, interior designers, and product designers. DeHub, an active strategist, prides itself on
+                fully accompanying its clients, be they retail brands, hospitality groups, or private commissions, by
+                engaging in the creative process and selecting designers and architects from its exclusive roster and
+                vast global network.
+            </p>
+        </div>
+    </div>
+
+    <!-- Hamburger Menu Icon -->
+    <div class="hamburger-menu-w" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <!-- Menu Overlay with Links -->
+    <div class="menu-overlay" id="menu">
+        <ul>
+            <li><a href="whoweare">Who we are</a></li>
+            <li><a href="whatwedo">What we do</a></li>
+            <li><a href="story">Our Story</a></li>
+            <li><a href="contacts">Contact</a></li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

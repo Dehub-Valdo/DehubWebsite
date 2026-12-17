@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who We Are | DeHub</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Font Import */
+        @font-face {
+            font-family: 'Operetta';
+            src: url('operetta-regular.ttf') format('truetype');
+        }
+
+        body {
+            font-family: 'Operetta', sans-serif;
+            font-size: 18px;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Fullscreen Video Background */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Content Container */
+        .content {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 0 10vw; /* Ensures padding is dynamic and respects the video background */
+            backdrop-filter: blur(5px); /* Subtle blur to blend content with video */
+        }
+
+        /* Text Sections */
+        .text-left, .text-right {
+            max-width: 45%;
+            padding: 0 25px;
+        }
+
+        /* Centered Logo */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .logow {
+            width: 150px;
+            height: auto;
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .menu-overlay ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu-overlay ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            margin: 1rem;
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                padding: 0 5vw; /* Adjust padding for smaller screens */
+            }
+
+            .text-left, .text-right {
+                max-width: 90%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="logow.png" alt="DEHUB Logo" class="logow">
+    </div>
+    <!-- Video Background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="ballerinonero.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger-menu" onclick="toggleMenu()">☰</div>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menu">
+        <ul>
+            <li><a href="index">Homepage</a></li>
+            <li><a href="whatwedo">What we do</a></li>
+            <li><a href="story">Our Story</a></li>
+            <li><a href="contacts">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content">
+        <div class="text-left">
+            <p>
+                For over two decades, our reputation as pioneers of innovative, bespoke design has earned us interior design assignments and development management projects around the world. We have created stunning aesthetics for lavish homes, yachts, and a wide range of commercial environments, establishing unique and personal aesthetics for our clients. At the heart of DeHub's business is a team of creative individuals united by an instant work ethic and a passion for pushing boundaries. We are always looking for new talent to continue driving creativity and innovation.
+            </p>
+            <p>
+                Conceived as a talent incubator, DeHub operates as one of the leading company in Europe in the management of architects, interior designers and product designers. DeHub, an active strategist, prides itself on fully accompanying its clients, be they retail brands, hospitality groups or private commissions, by engaging in the creative process and selecting designers and architects from its exclusive roster and vast global network.
+            </p>
+        </div>
+
+        <div class="text-right">
+            <p>
+                “Progettare è come comunicare: significa creare legami e i legami creano il mondo. Ogni progetto, cliente o marchio ha sempre una storia da raccontare, oggi cambia solo il modo in cui lo si fa. DeHub si distingue per la sua attenzione taylormade verso ogni cliente, la creatività e l’innovazione”
+            </p>
+            <p>
+                Conceived as a talent incubator, DeHub operates as one of the leading company in Europe in the management of architects, interior designers and product designers. DeHub, an active strategist, prides itself on fully accompanying its clients, be they retail brands, hospitality groups or private commissions, by engaging in the creative process and selecting designers and architects from its exclusive roster and vast global network.<br><br><br>
+            </p>
+        </div>
+    </div>
+    <p>Dehub Srl - via Santa Croce, 6 20122 Milano <br> Partita Iva 13614020967 <br> CU T9K4ZHO <br> Legal Mail: dehub@pec.it</p>
+
+    <script>
+        // Toggle menu visibility
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+            menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+        }
+    </script>
+</body>
+</html>
