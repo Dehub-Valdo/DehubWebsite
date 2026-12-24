@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dehub | Your project, designed to be remembered</title>
+  <meta name="description" content="Dehub is a creative hub for architecture, interiors and brand strategy. Two decades of bespoke work for lavish homes, yachts and commercial spaces. Forte dei Marmi and Milano.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000; color: #fff;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 300; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 400; letter-spacing: .32em; text-transform: uppercase;
+      opacity: .6; margin-bottom: 24px;
+    }
+    h1, h2, h3 { font-weight: 300; letter-spacing: .02em; line-height: 1.2; }
+    h1 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; }
+    h2 { font-size: clamp(30px, 4vw, 44px); max-width: 20ch; margin-bottom: 28px; }
+    h3 { font-size: 20px; font-weight: 400; margin-bottom: 10px; }
+    p { opacity: .78; font-size: 17px; max-width: 640px; }
+
+    .btn {
+      display: inline-block; padding: 18px 36px;
+      border: 1px solid #fff; background: #fff; color: #000;
+      font-size: 12px; font-weight: 400; letter-spacing: .24em; text-transform: uppercase;
+      text-decoration: none; transition: background .25s, color .25s;
+    }
+    .btn:hover { background: transparent; color: #fff; }
+    .btn-line { background: transparent; color: #fff; }
+    .btn-line:hover { background: #fff; color: #000; }
+    .note { font-size: 13px; opacity: .55; margin-top: 16px; }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; }
+    .hero .lead { font-size: clamp(18px, 2vw, 22px); margin: 32px 0 44px; max-width: 560px; opacity: .88; }
+    .hero .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .brand { position: absolute; top: 28px; left: 28px; font-size: 13px; letter-spacing: .4em; font-weight: 400; }
+
+    /* Proof bar */
+    .proof { border-top: 1px solid #1c1c1c; border-bottom: 1px solid #1c1c1c; }
+    .proof .wrap { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+    .proof div { padding: 40px 12px; }
+    .proof strong { display: block; font-size: 15px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+    .proof span { font-size: 14px; opacity: .6; }
+
+    section { padding: 130px 0; }
+    section + section { border-top: 1px solid #1c1c1c; }
+
+    /* Problem */
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .problem-grid ul { list-style: none; }
+    .problem-grid li { padding: 18px 0; border-bottom: 1px solid #1c1c1c; font-size: 17px; opacity: .8; }
+    .problem-grid li:first-child { border-top: 1px solid #1c1c1c; }
+
+    /* Services */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1c1c1c; margin-top: 64px; }
+    .card { background: #000; padding: 44px 36px; }
+    .card p { font-size: 15px; }
+    .card ul { list-style: none; margin-top: 18px; }
+    .card li { font-size: 14px; opacity: .6; padding: 4px 0; }
+
+    /* Why */
+    .why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 72px; margin-top: 64px; }
+    .why div { border-top: 1px solid #2a2a2a; padding-top: 28px; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 64px; }
+    .step .n { font-size: 12px; letter-spacing: .28em; opacity: .5; margin-bottom: 18px; }
+    .step p { font-size: 15px; }
+
+    /* Closing CTA */
+    .closing { text-align: center; }
+    .closing h2 { margin-left: auto; margin-right: auto; }
+    .closing p { margin: 0 auto 44px; }
+
+    /* FAQ */
+    .faq { margin-top: 56px; max-width: 760px; }
+    .faq details { border-top: 1px solid #1c1c1c; padding: 24px 0; }
+    .faq details:last-child { border-bottom: 1px solid #1c1c1c; }
+    .faq summary { cursor: pointer; font-size: 18px; list-style: none; display: flex; justify-content: space-between; }
+    .faq summary::after { content: '+'; opacity: .5; }
+    .faq details[open] summary::after { content: '–'; }
+    .faq details p { margin-top: 14px; font-size: 16px; }
+
+    footer { border-top: 1px solid #1c1c1c; padding: 48px 0 56px; font-size: 12px; opacity: .55; line-height: 1.9; }
+
+    @media (max-width: 860px) {
+      .proof .wrap, .cards, .why, .steps, .problem-grid { grid-template-columns: 1fr; }
+      .proof .wrap { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 96px 0; }
+      .problem-grid { gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brand">DEHUB</div>
+
+  <!-- 1. HERO: promise + primary CTA -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Architecture &middot; Interiors &middot; Brand strategy</p>
+      <h1>Spaces that feel like yours, built to last.</h1>
+      <p class="lead">Dehub designs lavish homes, yachts and commercial environments. For over two decades we have turned bold ideas into spaces our clients live in and talk about.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a consultation</a>
+        <a class="btn btn-line" href="#services">See what we do</a>
+      </div>
+      <p class="note">First conversation is free, in our Milano studio or by video call.</p>
+    </div>
+  </header>
+
+  <!-- 2. PROOF BAR -->
+  <div class="proof">
+    <div class="wrap">
+      <div><strong>20+ years</strong><span>Pioneering bespoke design</span></div>
+      <div><strong>Milano</strong><span>Headquarters</span></div>
+      <div><strong>Forte dei Marmi</strong><span>Coastal roots</span></div>
+      <div><strong>Global</strong><span>Network of designers &amp; architects</span></div>
+    </div>
+  </div>
+
+  <!-- 3. PROBLEM: name the pain -->
+  <section>
+    <div class="wrap problem-grid">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>Most projects end up looking like everyone else's.</h2>
+        <p>Generic designers, scattered suppliers and a vision that gets diluted between the first sketch and the final install. The result is a space that works on paper and never quite feels like you.</p>
+      </div>
+      <ul>
+        <li>Too many handoffs between architect, designer and contractor.</li>
+        <li>Concepts that get lost before they reach the site.</li>
+        <li>Brand and interior that don't speak the same language.</li>
+        <li>Timelines and budgets that slip without a single owner.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. SOLUTION: services -->
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>One creative team, from strategy to the last detail.</h2>
+      <p>We craft brand strategies that capture customers and design architecture and interiors that combine beauty with function.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Strategy</h3>
+          <p>Clear direction before a single wall moves.</p>
+          <ul><li>Brand building</li><li>Partnerships</li><li>Business development</li></ul>
+        </div>
+        <div class="card">
+          <h3>Creativity</h3>
+          <p>Architecture and design shaped around how you live.</p>
+          <ul><li>Creative direction</li><li>Interior design</li><li>Industrial design</li><li>Architectural projects</li></ul>
+        </div>
+        <div class="card">
+          <h3>Production</h3>
+          <p>One partner to deliver it, turnkey.</p>
+          <ul><li>Turnkey projects</li><li>Buying office</li><li>Production &amp; logistics</li><li>Event production</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY DEHUB: differentiators -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Why Dehub</p>
+      <h2>Why clients choose us, and stay.</h2>
+      <div class="why">
+        <div>
+          <h3>We accompany you, end to end</h3>
+          <p>We stay in the room from first idea to final install, so nothing gets lost in translation.</p>
+        </div>
+        <div>
+          <h3>An exclusive roster</h3>
+          <p>We select architects and designers from our own network, matched to your project rather than to whoever is available.</p>
+        </div>
+        <div>
+          <h3>Bespoke, not templated</h3>
+          <p>Every project starts from your life, your site and your taste. We don't sell packages.</p>
+        </div>
+        <div>
+          <h3>Italian craft, global reach</h3>
+          <p>Rooted in Forte dei Marmi and Milano, working for clients and projects around the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROCESS: lower the perceived risk -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps. No surprises.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Consultation</h3><p>We listen to the place, the people and the budget. No obligation.</p></div>
+        <div class="step"><div class="n">02</div><h3>Concept</h3><p>Ideas, materials and first studies, presented clearly.</p></div>
+        <div class="step"><div class="n">03</div><h3>Development</h3><p>Detailed design, site work and coordination with craftspeople and suppliers.</p></div>
+        <div class="step"><div class="n">04</div><h3>Delivery</h3><p>A final walkthrough, and support as you settle in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OBJECTIONS -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>What you're probably wondering.</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you work on projects outside Italy?</summary>
+          <p>Yes. Our network of designers and architects is global, and we work with clients on projects across Europe and beyond.</p>
+        </details>
+        <details>
+          <summary>Do you only do large projects?</summary>
+          <p>We work on bespoke residences, interiors, yachts and commercial spaces. Tell us what you have in mind and we'll tell you honestly whether we're the right fit.</p>
+        </details>
+        <details>
+          <summary>What does the first conversation cost?</summary>
+          <p>Nothing. It's a chance to talk through your project and see if we're a good match before you commit to anything.</p>
+        </details>
+        <details>
+          <summary>Who will I be working with?</summary>
+          <p>You'll have a direct point of contact at Dehub for the whole project, supported by the designers and architects we select for your brief.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CLOSING CTA + CONTACT -->
+  <section id="contact" class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Next step</p>
+      <h2>Your project deserves more than a template.</h2>
+      <p>Book a free consultation and tell us about the space you have in mind. We'll reply personally.</p>
+      <a class="btn" href="mailto:info@dehubnet.com?subject=Consultation%20request">Book a consultation</a>
+      <p class="note" style="margin-top:28px">info@dehubnet.com &middot; Via Santa Croce 6, 20122 Milano</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Dehub Srl &middot; Via Santa Croce, 6 &middot; 20122 Milano &middot; P.IVA 13614020967 &middot; PEC dehub@pec.it</p>
+      <p>&copy; Dehub. All rights reserved. &middot; <a href="https://www.dehubnet.com">www.dehubnet.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
